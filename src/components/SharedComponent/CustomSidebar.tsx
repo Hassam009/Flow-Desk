@@ -14,13 +14,13 @@ import { AppWindow } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import AllIcons from "./AllIcons";
-import {useAuth} from "../../context/AuthContext"
+// import {useAuth} from "../../context/AuthContext"
 import { useNavigate } from "react-router-dom";
 export default function CustomSidebar() {
   const { state } = useSidebar();
   const location = useLocation();
   const Navigate=useNavigate();
-  const {logout}=useAuth();
+  // const {logout}=useAuth();
   return (
     <Sidebar
       collapsible="icon"
@@ -132,7 +132,7 @@ export default function CustomSidebar() {
 <SidebarMenuButton asChild>
   <button
     onClick={() => {
-      logout();
+      // logout();
       Navigate("/login");
     }}
     className={cn(

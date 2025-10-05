@@ -1,8 +1,8 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { FilterDropdown } from "./FilterDropdown";
-import { ReactNode, useState } from "react";
-import { useFilter } from "../../context/FilterContext";
+import { ReactNode } from "react";
+// import { useFilter } from "../../context/FilterContext";
 interface FilterConfig {
   key: string;
   label: ReactNode;
@@ -28,10 +28,10 @@ export function FilterBar({
   inputText,
   setInputText,
 }: FilterBarProps) {
-  const { filters, setSelectedLabel } = useFilter();
+  // const { filters, setSelectedLabel } = useFilter();
 
   const handleSelect = (filterKey: string, selected: string) => {
-    setSelectedLabel(filterKey, selected);
+    // setSelectedLabel(filterKey, selected);
     const filter = filterConfigs.find((f) => f.key === filterKey);
     filter?.onSelect(selected);
   };
@@ -58,7 +58,7 @@ export function FilterBar({
       {filterConfigs.map((filter) => (
         <FilterDropdown
           key={filter.key}
-          label={filters[filter.key] || filter.label}
+          label={String(filter.label)}
           items={filter.items}
           onSelect={(selected) => handleSelect(filter.key, selected)}
         />

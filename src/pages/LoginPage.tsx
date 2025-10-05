@@ -10,7 +10,7 @@ import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card"
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { EyeOff, Eye } from "lucide-react";
-import { useAuth } from "@/context/AuthContext";
+// import { useAuth } from "@/context/AuthContext";
 
 export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
@@ -23,7 +23,7 @@ export default function LoginPage() {
   } = useForm<LoginSchemaType>({
     resolver: zodResolver(loginSchema),
   });
-const {login}=useAuth();
+// const {login}=useAuth();
   const onSubmit = (data: LoginSchemaType) => {
     const users = JSON.parse(localStorage.getItem("users") || "[]");
 
@@ -33,7 +33,7 @@ const {login}=useAuth();
     );
 
     if (foundUser) {
-      login(foundUser, "mockToken123");
+      // login(foundUser, "mockToken123");
       navigate("/Dashboard");
     } else {
       alert("Invalid email or password");

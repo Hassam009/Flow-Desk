@@ -1,5 +1,5 @@
 
-import { useAuth } from "@/context/AuthContext";
+// import { useAuth } from "@/context/AuthContext";
 import { JSX } from "react";
 import { Navigate } from "react-router-dom";
 
@@ -9,15 +9,15 @@ interface PublicRouteProps {
 
 
 export default function PublicRoute({ children }: PublicRouteProps) {
-    const { isLoggedIn, loading } = useAuth();
+    // const { isLoggedIn, loading } = useAuth();
   
-    if (loading) {
-      return <div className="text-center p-10">Loading...</div>;
-    }
+    // if (loading) {
+    //   return <div className="text-center p-10">Loading...</div>;
+    // }
   
-    if (isLoggedIn) {
-      return <Navigate to="/dashboard" replace />;
-    }
+    // if (isLoggedIn) {
+    //   return <Navigate to="/dashboard" replace />;
+    // }
   
     return <>{children}</>;
   }

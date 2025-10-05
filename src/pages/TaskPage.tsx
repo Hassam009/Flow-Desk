@@ -1,4 +1,4 @@
-import { Button } from "../components/ui/button";
+// import { Button } from "../components/ui/button";
 import { Checkbox } from "../components/ui/checkbox";
 import { PageHeader } from "@/components/SharedComponent/PageHeader";
 import {
@@ -10,9 +10,9 @@ import {
   TableCell,
 } from "../components/ui/table";
 // import {defaultLabels}  from "../context/FilterContext";
-import { Badge } from "../components/ui/badge";
+// import { Badge } from "../components/ui/badge";
 import {
-  MoreHorizontal,
+  // MoreHorizontal,
   ArrowRight,
   ArrowDown,
   ArrowUp,
@@ -20,49 +20,49 @@ import {
   Clock9,
   XCircle,
   CheckCircle,
-  AlertCircle,
-  ChevronDown,
+  // AlertCircle,
+  // ChevronDown,
   ListChecks,
   SignalHigh,
 } from "lucide-react";
 import {
-  DropdownMenu,
-  DropdownMenuTrigger,
-  DropdownMenuContent,
+  // DropdownMenu,
+  // DropdownMenuTrigger,
+  // DropdownMenuContent,
 } from "@/components/ui/dropdown-menu";
-import TaskData from "../Data/TaskData.json";
+// import TaskData from "../Data/TaskData.json";
 import { FilterBar } from "@/components/SharedComponent/FilterBar";
-import { useFilter } from "@/context/FilterContext";
-import { JSX, useState } from "react";
+// import { useFilter } from "@/context/FilterContext";
+import { useState } from "react";
 export default function TaskPage() {
-  const { filters, resetTaskFilters, setFilter } = useFilter();
+  // const { filters, resetTaskFilters, setFilter } = useFilter();
   const [inputText, setInputText] = useState("");
 
-  const filteredTasks = TaskData.filter((task) => {
-    const statusMatch = filters.Taskstatus
-      ? task.Taskstatus === filters.Taskstatus
-      : true;
-    const priorityMatch = filters.priority
-      ? task.priority === filters.priority
-      : true;
-    const searchMatch = task.tag
-      .toLowerCase()
-      .startsWith(inputText.toLowerCase());
+  // const filteredTasks = TaskData.filter((task) => {
+  //     const statusMatch = filters.Taskstatus
+  //     ? task.Taskstatus === filters.Taskstatus
+  //     : true;
+  //   const priorityMatch = filters.priority
+  //     ? task.priority === filters.priority  
+  //     : true;
+  //   const searchMatch = task.tag
+  //     .toLowerCase()
+  //     .startsWith(inputText.toLowerCase());
 
-    return statusMatch && priorityMatch && searchMatch;
-  });
-  const statusIcons: Record<string, JSX.Element> = {
-    "In Progress": <Clock9 className="w-4 h-4 text-blue-500" />,
-    Todo: <Clock className="w-4 h-4 text-gray-500" />,
-    Canceled: <XCircle className="w-4 h-4 text-red-500" />,
-    Done: <CheckCircle className="w-4 h-4 text-green-500" />,
-    Backlog: <AlertCircle className="w-4 h-4 text-yellow-500" />,
-  };
-  const priorityIcons: Record<string, JSX.Element> = {
-    Low: <ArrowDown className="w-4 h-4" />,
-    Medium: <ArrowRight className="w-4 h-4" />,
-    High: <ArrowUp className="w-4 h-4" />,
-  };
+  //   return statusMatch && priorityMatch && searchMatch;
+  // });
+  // const statusIcons: Record<string, JSX.Element> = {
+  //   "In Progress": <Clock9 className="w-4 h-4 text-blue-500" />,
+  //   Todo: <Clock className="w-4 h-4 text-gray-500" />,
+  //   Canceled: <XCircle className="w-4 h-4 text-red-500" />,
+  //   Done: <CheckCircle className="w-4 h-4 text-green-500" />,
+  //   Backlog: <AlertCircle className="w-4 h-4 text-yellow-500" />,
+  // };
+  // const priorityIcons: Record<string, JSX.Element> = {
+  //   Low: <ArrowDown className="w-4 h-4" />,
+  //   Medium: <ArrowRight className="w-4 h-4" />,
+  //   High: <ArrowUp className="w-4 h-4" />,
+  // };
   return (
     <div className="w-full flex flex-wrap flex-col gap-0 px-4 py-8 bg-white dark:bg-zinc-800 min-h-screen">
       <PageHeader
@@ -75,7 +75,7 @@ export default function TaskPage() {
           placeholder="Filter tasks with tag..."
           onClear={() => {
             setInputText("");
-            resetTaskFilters();
+            // resetTaskFilters();
           }}
           inputText={inputText}
           setInputText={setInputText}
@@ -88,7 +88,8 @@ export default function TaskPage() {
                   Task Status
                 </span>
               ),
-              onSelect: (val) => setFilter("Taskstatus", val),
+              // eslint-disable-next-line @typescript-eslint/no-unused-expressions
+              onSelect: (val) => {/* setFilter("Taskstatus", val) */val},
               items: [
                 {
                   label: "Todo",
@@ -116,7 +117,8 @@ export default function TaskPage() {
                   Priority
                 </span>
               ),
-              onSelect: (val) => setFilter("priority", val),
+              // eslint-disable-next-line @typescript-eslint/no-unused-expressions
+              onSelect: (val) => {/* setFilter("priority", val) */val},
               items: [
                 { label: "High", icon: <ArrowUp className="w-4 h-4" /> },
                 { label: "Medium", icon: <ArrowRight className="w-4 h-4" /> },
@@ -142,7 +144,7 @@ export default function TaskPage() {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {filteredTasks.length > 0 ? (
+            {/* {filteredTasks.length > 0 ? (
               filteredTasks.map((task) => (
                 <TableRow key={task.id}>
                   <TableCell>
@@ -176,7 +178,6 @@ export default function TaskPage() {
                           <MoreHorizontal className="w-5 h-5" />
                         </Button>
                       </DropdownMenuTrigger>
-                      {/* <DropdownMenuContent align="end"></DropdownMenuContent> */}
                     </DropdownMenu>
                   </TableCell>
                 </TableRow>
@@ -190,7 +191,15 @@ export default function TaskPage() {
                   No matching tasks found.
                 </TableCell>
               </TableRow>
-            )}
+            )} */}
+            <TableRow>
+              <TableCell
+                colSpan={6}
+                className="text-center py-6 text-sm text-muted-foreground"
+              >
+                No matching tasks found.
+              </TableCell>
+            </TableRow>
           </TableBody>
         </Table>
       </div>

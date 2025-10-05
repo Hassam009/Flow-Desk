@@ -36,22 +36,26 @@ import {
   StatusType,
 } from "../components/SharedComponent/StatusBade";
 import { FilterBar } from "@/components/SharedComponent/FilterBar";
-import { useFilter } from "@/context/FilterContext";
+// import { useFilter } from "@/context/FilterContext";
 import { useState } from "react";
 
 export default function UserPage() {
   const Roles = ["Manager", "Admin", "Cashier", "Superadmin"];
-  const { filters, setFilter, resetUserFilters } = useFilter();
+  // const { filters, setFilter, resetUserFilters } = useFilter();
   const [inputText, setInputText] = useState("");
+  // const filteredUsers = UserData.filter((user) => {
+  //   const searchMatch = user.name.toLowerCase().startsWith(inputText.toLowerCase());
+  //   const userMatch = filters.Userstatus
+  //     ? user.UserStatus.toLowerCase() === filters.Userstatus.toLowerCase()
+  //     : true;
+  //   const roleMatch = filters.role
+  //     ? user.role.toLowerCase() === filters.role.toLowerCase()
+  //     : true;
+  //   return userMatch && roleMatch && searchMatch;
+  // });
   const filteredUsers = UserData.filter((user) => {
     const searchMatch = user.name.toLowerCase().startsWith(inputText.toLowerCase());
-    const userMatch = filters.Userstatus
-      ? user.UserStatus.toLowerCase() === filters.Userstatus.toLowerCase()
-      : true;
-    const roleMatch = filters.role
-      ? user.role.toLowerCase() === filters.role.toLowerCase()
-      : true;
-    return userMatch && roleMatch && searchMatch;
+    return searchMatch;
   });
 
   return (
@@ -79,7 +83,7 @@ export default function UserPage() {
           placeholder="Filter users with name..."
           onClear={() => {
             setInputText("");
-            resetUserFilters();
+            // resetUserFilters();
           }}
           inputText={inputText}
           setInputText={setInputText}
@@ -92,7 +96,7 @@ export default function UserPage() {
                   User Status
                 </span>
               ),
-              onSelect: (val) => setFilter("Userstatus", val),
+              onSelect: (val) => {/* setFilter("Userstatus", val) */},
               items: [
                 { label: "Active", icon: <CheckCircle className="w-4 h-4 text-green-500" /> },
                 { label: "Suspended", icon: <Ban className="w-4 h-4 text-red-500" /> },
@@ -108,7 +112,7 @@ export default function UserPage() {
                   Role
                 </span>
               ),
-              onSelect: (val) => setFilter("role", val),
+              onSelect: (val) => {/* setFilter("role", val) */},
               items: [
                 { label: "Manager", icon: <Users className="w-4 h-4 text-purple-500" /> },
                 { label: "Admin", icon: <ShieldCheck className="w-4 h-4 text-blue-500" /> },
