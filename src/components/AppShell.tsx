@@ -1,18 +1,13 @@
 import CustomSidebar from "./SharedComponent/CustomSidebar";
 import CustomNav from "./SharedComponent/CustomNav";
-import { SidebarProvider, useSidebar } from "@/components/ui/sidebar";
 import { useLocation } from "react-router-dom";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { Outlet } from "react-router-dom";
 
-function MainContent({ children }: { children?: React.ReactNode }) {
-  const { state } = useSidebar(); 
+function MainContent() {
   const location = useLocation();
   const isMobile = useIsMobile();
-  let leftMargin = "0px";
-  if (!isMobile) {
-    leftMargin = state === "collapsed" ? "50px" : "240px";
-  }
+  const leftMargin = !isMobile ? "240px" : "0px";
   
   const isChatPage = location.pathname.toLowerCase().includes("chat");
   return (
@@ -25,16 +20,14 @@ function MainContent({ children }: { children?: React.ReactNode }) {
   );
 }
 
-export default function AppShell({ children }: { children?: React.ReactNode }) {
+export default function AppShell() {
   return (
-    <SidebarProvider>
-      <div className="flex flex-col min-h-screen w-full">
-        <CustomNav />
-        <div className="flex flex-1 min-h-0">
-          <CustomSidebar />
-          <MainContent>{children}</MainContent>
-        </div>
+    <div className="flex flex-col min-h-screen w-full">
+      <CustomNav />
+      <div className="flex flex-1 min-h-0">
+        <CustomSidebar />
+        <MainContent />
       </div>
-    </SidebarProvider>
+    </div>
   );
 }

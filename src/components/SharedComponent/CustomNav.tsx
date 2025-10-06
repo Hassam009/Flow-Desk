@@ -6,7 +6,7 @@ import {
   NavigationMenuItem,
   NavigationMenuLink,
 } from "../ui/navigation-menu";
-import { SidebarTrigger, useSidebar } from "../ui/sidebar";
+import { SidebarTrigger } from "../ui/sidebar";
 import { ThemeToggle } from "../ThemeToggle";
 import { Menu, X } from "lucide-react";
 import { useIsMobile } from "@/hooks/use-mobile";
@@ -17,10 +17,9 @@ import { useState, useEffect } from "react";
 
 
 export default function CustomNav() {
-  const { state } = useSidebar();
   const isMobile = useIsMobile();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const leftPadding = !isMobile ? (state === "collapsed" ? "60px" : "260px") : undefined;
+  const leftPadding = !isMobile ? "260px" : undefined;
   useEffect(() => {
     const handleResize = () => {
       if (window.innerWidth >= 768) {

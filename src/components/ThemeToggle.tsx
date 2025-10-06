@@ -1,4 +1,3 @@
-import { useTheme } from "next-themes"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -9,8 +8,6 @@ import { Button } from "@/components/ui/button"
 import { MoonIcon, SunIcon, LaptopIcon } from "lucide-react"
 
 export function ThemeToggle() {
-  const { setTheme } = useTheme()
-
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -21,15 +18,15 @@ export function ThemeToggle() {
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className=" bg-white dark:bg-zinc-800">
-        <DropdownMenuItem onClick={() => setTheme("light")}>
+        <DropdownMenuItem onClick={() => {}}>
           <SunIcon className="mr-2 h-4 w-4" />
           Light
         </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => setTheme("dark")}>
+        <DropdownMenuItem onClick={() => {}}>
           <MoonIcon className="mr-2 h-4 w-4" />
           Dark
         </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => setTheme("system")}>
+        <DropdownMenuItem onClick={() => {}}>
           <LaptopIcon className="mr-2 h-4 w-4" />
           System
         </DropdownMenuItem>

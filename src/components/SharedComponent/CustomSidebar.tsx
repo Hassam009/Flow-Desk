@@ -2,38 +2,30 @@ import {
   Sidebar,
   SidebarContent,
   SidebarGroup,
-  // SidebarGroupLabel,
   SidebarGroupContent,
   SidebarMenu,
   SidebarMenuItem,
   SidebarMenuButton,
-  useSidebar,
   SidebarTrigger,
 } from "../ui/sidebar";
 import { AppWindow } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import AllIcons from "./AllIcons";
-// import {useAuth} from "../../context/AuthContext"
 import { useNavigate } from "react-router-dom";
+
 export default function CustomSidebar() {
-  const { state } = useSidebar();
   const location = useLocation();
-  const Navigate=useNavigate();
-  // const {logout}=useAuth();
+  const Navigate = useNavigate();
+  
   return (
     <Sidebar
       collapsible="icon"
-      data-state={state}
-      className={cn(
-        "bg-white border-r h-full shadow-sm rounded-r-xl  bg-white dark:bg-zinc-800",
-        state === "collapsed" ? "w-[48px]" : "w-60"
-      )}
+      data-state="expanded"
+      className="bg-white border-r h-full shadow-sm rounded-r-xl bg-white dark:bg-zinc-800 w-60"
     >
       <div className="p-4 border-b flex flex-col">
-        <span className="font-bold text-lg">
-          {state === "collapsed" ? "M" : "MyApp"}
-        </span>
+        <span className="font-bold text-lg">MyApp</span>
       </div>
       <SidebarContent>
         <SidebarGroup>
@@ -51,7 +43,7 @@ export default function CustomSidebar() {
                 >
                   <Link to="/Dashboard">
                     <AllIcons name="dashboard" />
-                    {state !== "collapsed" && <span>Dashboard</span>}
+                    <span>Dashboard</span>
                   </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>
@@ -67,7 +59,7 @@ export default function CustomSidebar() {
                 >
                   <Link to="/TaskPage">
                     <AllIcons name="tasks" />
-                    {state === "collapsed" ? "" : "Tasks"}
+                    <span>Tasks</span>
                   </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>
@@ -83,7 +75,7 @@ export default function CustomSidebar() {
                 >
                   <Link to="/AppPage">
                     <AllIcons name="apps" />
-                    {state === "collapsed" ? "" : "Apps"}
+                    <span>Apps</span>
                   </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>
@@ -107,7 +99,7 @@ export default function CustomSidebar() {
                     )}
                   >
                     <AllIcons name="users" />
-                    {state === "collapsed" ? "" : "User"}
+                    <span>User</span>
                   </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>
@@ -123,7 +115,7 @@ export default function CustomSidebar() {
                 >
                   <Link to="/Chats">
                     <AllIcons name="users" />
-                    {state === "collapsed" ? "" : "Chats"}
+                    <span>Chats</span>
                   </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>
@@ -143,7 +135,7 @@ export default function CustomSidebar() {
     )}
   >
     <AppWindow className="mr-2 h-4 w-4" />
-    {state === "collapsed" ? "" : "Logout"}
+    <span>Logout</span>
   </button>
 </SidebarMenuButton>
 
